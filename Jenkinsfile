@@ -28,6 +28,16 @@ pipeline {
                 echo "JOB:${env.JOB_NAME}"
             }
         }
+        stage('Tests'){
+            when{
+                expression{
+                    return params.RUN_TESTS
+                }
+            }
+            steps{
+                echo 'running test...'
+            }
+        }
         stage('build') {
             steps {
                 bat 'javac Main.java'
