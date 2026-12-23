@@ -2,12 +2,12 @@ pipeline{
   agent any
   stages{
     stage('build'){
-      step{
+      steps{
         bat 'javac Main.java'
       }
   }
     stage('run'){
-      step{
+      steps{
         bat 'java Main'
       }
     }
