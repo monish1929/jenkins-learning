@@ -1,8 +1,8 @@
 pipeline {
     agent any
     environment{
-        APP_NAME:'jenkins_learning'
-        APP_VERSION:'v1.0.0'
+        APP_NAME='jenkins_learning'
+        APP_VERSION='v1.0.0'
     }
     stages {
         stage('Information'){
