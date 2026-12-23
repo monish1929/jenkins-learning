@@ -6,7 +6,7 @@ pipeline {
     }
     stages {
         stage('Information'){
-            step{
+            steps{
                 echo "APP:${env.APP_NAME}"
                 echo "VERSION:${env.APP_VERSION}"
                 echo "BUILD:${env.BUILD_NUMBER}"
