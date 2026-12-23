@@ -1,8 +1,23 @@
 pipeline {
     agent any
-    environment{
-        APP_NAME='jenkins_learning'
-        APP_VERSION='v1.0.0'
+    parameters {
+        string(
+            name: 'APP_VERSION',
+            defaultValue: 'v1.0.0',
+            description: 'Enter application version'
+        )
+
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['DEV', 'TEST', 'PROD'],
+            description: 'Select target environment'
+        )
+
+        booleanParam(
+            name: 'RUN_TESTS',
+            defaultValue: true,
+            description: 'Enable testing'
+        )
     }
     stages {
         stage('Information'){
