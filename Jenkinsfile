@@ -6,10 +6,20 @@ pipeline {
     }
 
     stages {
-        stage('Check Maven') {
+        stage('Build and Test') {
             steps {
-                bat 'mvn --version'
+                bat 'mvn clean package'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'All tests passed'
+        }
+
+        failure {
+            echo 'Build or tests failed'
         }
     }
 }
