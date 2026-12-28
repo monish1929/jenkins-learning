@@ -1,30 +1,27 @@
 pipeline {
     agent any
 
+    environment {
+        MY_SECRET = credentials('demo-id')
+    }
+
     stages {
-        stage('Build') {
+        stage('Verify Credential') {
             steps {
-                bat 'javac Main.java'
+                bat '''
+                    @echo off
+                    if defined MY_SECRET (
+                        echo Credential loaded successfully
+                    ) else (
+                        exit /b 1
+                    )
+                '''
             }
         }
 
-        stage('Parallel Tasks') {
-            parallel {
-                stage('Task A') {
-                    steps {
-                        echo 'Task A started'
-                        sleep time: 5, unit: 'SECONDS'
-                        echo 'Task A finished'
-                    }
-                }
-
-                stage('Task B') {
-                    steps {
-                        echo 'Task B started'
-                        sleep time: 5, unit: 'SECONDS'
-                        echo 'Task B finished'
-                    }
-                }
+        stage('Build') {
+            steps {
+                bat 'javac Main.java'
             }
         }
 
